@@ -8,12 +8,20 @@ public partial class MainWindow : Window
 {
     // Pour l'instant, des appareils d'exemple.
     // Plus tard, ils viendront du serveur (Phase 3).
-    private readonly ObservableCollection<Appareil> _appareils = new()
+  // Le premier appareil est réel : c'est ce PC, lu depuis Windows.
+// Les autres sont des exemples, en attendant le serveur (Phase 3).
+private readonly ObservableCollection<Appareil> _appareils = new()
+{
+    new Appareil
     {
-        new Appareil { Nom = "PC de Rodney", Systeme = "Windows 11", EnLigne = true },
-        new Appareil { Nom = "Téléphone de Rodney", Systeme = "Android", EnLigne = true },
-        new Appareil { Nom = "PC du salon", Systeme = "Windows 10", EnLigne = false },
-    };
+        Nom = Environment.MachineName,
+        Systeme = Environment.OSVersion.VersionString,
+        EnLigne = true,
+        DerniereConnexion = DateTime.Now
+    },
+    new Appareil { Nom = "Téléphone de Rodney (exemple)", Systeme = "Android", EnLigne = true },
+    new Appareil { Nom = "PC du salon (exemple)", Systeme = "Windows 10", EnLigne = false },
+};
 
     public MainWindow()
     {
