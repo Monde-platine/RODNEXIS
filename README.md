@@ -1,5 +1,3 @@
-# RODNEXIS
-RODNEXIS Remote - Secure Remote Desktop Software
 # RODNEXIS Remote
 
 Your Devices. Your Control.

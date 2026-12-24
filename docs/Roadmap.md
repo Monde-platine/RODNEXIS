@@ -11,7 +11,7 @@
 - [x] 1.8 Suivi de l'avancement
 
 ## Phase 2 : Application Windows
-- [ ] Solution .NET et projet Rodnexis.Windows
+- [x] Solution .NET et projet Rodnexis.Windows
 - [ ] Interface, tableau de bord, appareils, paramètres
 
 ## Phase 3 : Backend

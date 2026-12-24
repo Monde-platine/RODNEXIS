@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rodnexis.Shared", "src\Rodnexis.Shared\Rodnexis.Shared.csproj", "{1AE415F2-A0E4-4F46-9A29-73F6DB01C7BC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rodnexis.Windows", "src\Rodnexis.Windows\Rodnexis.Windows.csproj", "{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,11 +31,24 @@ Global
 		{1AE415F2-A0E4-4F46-9A29-73F6DB01C7BC}.Release|x64.Build.0 = Release|Any CPU
 		{1AE415F2-A0E4-4F46-9A29-73F6DB01C7BC}.Release|x86.ActiveCfg = Release|Any CPU
 		{1AE415F2-A0E4-4F46-9A29-73F6DB01C7BC}.Release|x86.Build.0 = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|x64.Build.0 = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Debug|x86.Build.0 = Debug|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|x64.ActiveCfg = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|x64.Build.0 = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|x86.ActiveCfg = Release|Any CPU
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{1AE415F2-A0E4-4F46-9A29-73F6DB01C7BC} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{FBD0EBD5-319A-4C58-9063-444CAF8FC6D0} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
