@@ -27,7 +27,7 @@ private readonly ObservableCollection<Appareil> _appareils = new()
     {
         InitializeComponent();
         ListeAppareils.ItemsSource = _appareils;
-        ListeAppareils.DisplayMemberPath = "Nom";
+        
     }
 
     private void NavTableauDeBord_Click(object sender, RoutedEventArgs e)
