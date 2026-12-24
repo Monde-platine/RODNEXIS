@@ -23,3 +23,27 @@
 Voir docs/Roadmap.md. On construit dans l'ordre :
 préparation, Windows, backend, communication, écran,
 contrôle, mobile, fichiers, finalisation.
+
+
+## Canaux de communication
+
+RODNEXIS choisit le canal selon la situation et ce que
+l'utilisateur veut faire :
+
+- Bluetooth : appareils à proximité (même pièce).
+  Découverte, appairage sécurisé, petites commandes,
+  télécommande. Pas de partage d'écran, trop lent.
+- Wi-Fi / réseau local : même réseau. Contrôle complet
+  et partage d'écran en direct, sans passer par Internet.
+- Internet : appareils éloignés. WebRTC, signalisation
+  via le serveur, relais TURN si nécessaire.
+
+Dans tous les cas, les règles de sécurité s'appliquent :
+autorisation explicite, session visible, bouton d'arrêt.
+
+## Smart TV
+
+RODNEXIS pourra aussi piloter les smart TV du réseau local :
+allumer, éteindre, volume, chaînes, sources, applications.
+Chaque marque a son protocole, on commencera par les plus
+ouvertes, Android TV / Google TV.

@@ -21,6 +21,7 @@
 
 ## Phase 4 : Communication
 - [ ] Signalisation, WebRTC, tests entre appareils autorisés
+- [ ] Choix du canal : Bluetooth (proximité), Wi-Fi (réseau local), Internet (WebRTC)
 
 ## Phase 5 : Partage d'écran
 - [ ] Capture, transmission, affichage distant, performances
@@ -33,6 +34,8 @@
 
 ## Phase 8 : Fichiers
 - [ ] Navigation autorisée, transferts, confirmations
+- [ ] Choix du canal : Bluetooth (proximité), Wi-Fi (réseau local), Internet (WebRTC)
+- [ ] Contrôle des smart TV du réseau local
 
 ## Phase 9 : Finalisation
 - [ ] Tests, corrections, optimisations, documentation, première version
