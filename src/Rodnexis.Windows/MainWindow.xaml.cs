@@ -24,11 +24,11 @@ private readonly ObservableCollection<Appareil> _appareils = new()
 };
 
     public MainWindow()
-    {
-        InitializeComponent();
-        ListeAppareils.ItemsSource = _appareils;
-        
-    }
+{
+    InitializeComponent();
+    ListeAppareils.ItemsSource = _appareils;
+    NavTableauDeBord_Click(this, new RoutedEventArgs());
+}
 
     private void NavTableauDeBord_Click(object sender, RoutedEventArgs e)
     {
