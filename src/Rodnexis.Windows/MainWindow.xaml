@@ -16,23 +16,24 @@
             <TextBlock Text="Your Devices. Your Control."
                        Foreground="#94A3B8" FontSize="11" Margin="20,0,20,32"/>
             <Button Content="Tableau de bord" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left"/>
+                    HorizontalContentAlignment="Left" Click="NavTableauDeBord_Click"/>
             <Button Content="Mes appareils" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left"/>
+                    HorizontalContentAlignment="Left" Click="NavAppareils_Click"/>
             <Button Content="Sessions" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left"/>
+                    HorizontalContentAlignment="Left" Click="NavSessions_Click"/>
             <Button Content="Paramètres" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left"/>
+                    HorizontalContentAlignment="Left" Click="NavParametres_Click"/>
         </StackPanel>
 
         <!-- Zone principale -->
         <StackPanel Grid.Column="1" Margin="32">
-            <TextBlock Text="Tableau de bord" Foreground="White"
+            <TextBlock x:Name="TitrePage" Text="Tableau de bord" Foreground="White"
                        FontSize="28" FontWeight="Bold"/>
-            <TextBlock Text="Aucun appareil pour le moment. Ajoute ton premier appareil pour commencer."
+            <TextBlock x:Name="TextePage"
+                       Text="Aucun appareil pour le moment. Ajoute ton premier appareil pour commencer."
                        Foreground="#94A3B8" FontSize="14" Margin="0,12,0,24"
                        TextWrapping="Wrap"/>
-            <Button Content="Ajouter un appareil" Width="200" Height="40"
+            <Button x:Name="BoutonAction" Content="Ajouter un appareil" Width="200" Height="40"
                     HorizontalAlignment="Left"/>
         </StackPanel>
     </Grid>
