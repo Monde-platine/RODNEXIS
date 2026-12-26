@@ -64,6 +64,39 @@
         </DataTemplate>
     </ListBox.ItemTemplate>
 </ListBox>
+<ListBox x:Name="ListeSessions" Margin="0,24,0,0"
+         Background="Transparent" BorderThickness="0"
+         Visibility="Collapsed"
+         HorizontalContentAlignment="Stretch">
+    <ListBox.ItemContainerStyle>
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+    </ListBox.ItemContainerStyle>
+    <ListBox.ItemTemplate>
+        <DataTemplate>
+            <Border Background="#111C33" CornerRadius="8"
+                    Padding="16,12" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="{Binding NomAppareil}" Foreground="White"
+                               FontSize="16" FontWeight="Bold"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                        <TextBlock Text="{Binding Utilisateur}" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding DebutTexte}" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding DureeTexte}" Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
+                        <TextBlock Text="{Binding Etat}" Foreground="#94A3B8" FontSize="13"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </ListBox.ItemTemplate>
+</ListBox>
 </StackPanel>
     </Grid>
 </Window>
