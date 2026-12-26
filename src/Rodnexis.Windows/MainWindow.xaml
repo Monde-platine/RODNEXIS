@@ -97,6 +97,33 @@
         </DataTemplate>
     </ListBox.ItemTemplate>
 </ListBox>
+<StackPanel x:Name="ZoneParametres" Margin="0,24,0,0" Visibility="Collapsed">
+    <TextBlock Text="Nom de cet appareil" Foreground="White"
+               FontSize="15" FontWeight="Bold"/>
+    <TextBox x:Name="NomAppareilParametreTextBox" Width="320" Height="38"
+             HorizontalAlignment="Left" Margin="0,8,0,20"
+             Background="#1E293B" Foreground="White"
+             BorderBrush="#334155" Padding="10,8" FontSize="14"/>
+
+    <CheckBox x:Name="NotificationsCheckBox"
+              Content="Recevoir les notifications de demande de contrôle"
+              Foreground="White" FontSize="14" Margin="0,0,0,20"/>
+
+    <TextBlock Text="Qualité d'écran préférée" Foreground="White"
+               FontSize="15" FontWeight="Bold"/>
+    <ComboBox x:Name="QualiteEcranComboBox" Width="220" Height="36"
+              HorizontalAlignment="Left" Margin="0,8,0,24" FontSize="14">
+        <ComboBoxItem Content="Économie"/>
+        <ComboBoxItem Content="Équilibrée"/>
+        <ComboBoxItem Content="Maximale"/>
+    </ComboBox>
+
+    <Button Content="Enregistrer" Width="160" Height="40"
+            HorizontalAlignment="Left"
+            Click="EnregistrerParametres_Click"/>
+    <TextBlock x:Name="MessageParametres" Foreground="#94A3B8"
+               FontSize="13" Margin="0,12,0,0"/>
+</StackPanel>
 </StackPanel>
     </Grid>
 </Window>
