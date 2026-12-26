@@ -63,4 +63,25 @@ private readonly ObservableCollection<Appareil> _appareils = new()
         BoutonAction.Visibility = Visibility.Collapsed;
         ListeAppareils.Visibility = Visibility.Collapsed;
     }
-}
+private void BoutonAction_Click(object sender, RoutedEventArgs e)
+{
+    var fenetre = new AjouterAppareilWindow
+    {
+        Owner = this
+    };
+
+    if (fenetre.ShowDialog() != true)
+    {
+        return;
+    }
+
+    _appareils.Add(new Appareil
+    {
+        Nom = fenetre.NomAppareil,
+        Systeme = "À configurer",
+        EnLigne = false,
+        DerniereConnexion = DateTime.Now
+    });
+
+    NavAppareils_Click(this, new RoutedEventArgs());
+}}
