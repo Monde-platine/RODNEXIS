@@ -4,16 +4,108 @@
              StartupUri="MainWindow.xaml">
     <Application.Resources>
 
-        <!-- Style de tous les boutons de l'application -->
+        <!-- Couleurs RODNEXIS -->
+        <LinearGradientBrush x:Key="FondFenetre" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#17142B" Offset="0"/>
+    <GradientStop Color="#090914" Offset="1"/>
+</LinearGradientBrush>
+<LinearGradientBrush x:Key="FondBarreLaterale" StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#120F24" Offset="0"/>
+    <GradientStop Color="#080814" Offset="1"/>
+</LinearGradientBrush>
+<LinearGradientBrush x:Key="FondCarte" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#2B2750" Offset="0"/>
+    <GradientStop Color="#1B1933" Offset="1"/>
+</LinearGradientBrush>
+        <SolidColorBrush x:Key="FondSurvol" Color="#2E2E4A"/>
+        <SolidColorBrush x:Key="BordureCarte" Color="#3B3663"/>
+        <SolidColorBrush x:Key="TextePrincipal" Color="#F5F3FF"/>
+        <SolidColorBrush x:Key="TexteSecondaire" Color="#A5A3C7"/>
+        <SolidColorBrush x:Key="AccentViolet" Color="#8B5CF6"/>
+        <SolidColorBrush x:Key="EtatEnLigne" Color="#3DFFC0"/>
+        <SolidColorBrush x:Key="EtatHorsLigne" Color="#6B7280"/>
+
+        <LinearGradientBrush x:Key="DegradePrincipal" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#5865F2" Offset="0"/>
+            <GradientStop Color="#9333EA" Offset="1"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="DegradeEnLigne" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#00C853" Offset="0"/>
+    <GradientStop Color="#3DFF8F" Offset="1"/>
+</LinearGradientBrush>
+
+        <!-- Bouton de base, très arrondi -->
         <Style TargetType="Button">
-            <Setter Property="Background" Value="#1E293B"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="Background" Value="{StaticResource FondCarte}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextePrincipal}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BordureCarte}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="12,10"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="17,10"/>
+<Setter Property="FontSize" Value="14"/>
+<Setter Property="MinHeight" Value="44"/>
+<Setter Property="VerticalContentAlignment" Value="Center"/>
+<Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="FondBouton"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="14"
+                                Padding="{TemplateBinding Padding}">
+                           <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                  VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="FondBouton" Property="Background" Value="{StaticResource FondSurvol}"/>
+                                <Setter TargetName="FondBouton" Property="BorderBrush" Value="{StaticResource AccentViolet}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="FondBouton" Property="Background" Value="#3B2E6B"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="FondBouton" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
+
+        <!-- Bouton principal en dégradé, pour l'action importante de la page -->
+        <Style x:Key="BoutonPrincipal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource DegradePrincipal}"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <!-- Bouton de navigation de la barre latérale -->
+        <Style x:Key="BoutonNavigation" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource TexteSecondaire}"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="14,11"/>
+            <Setter Property="Margin" Value="0,2"/>
+        </Style>
+
+        <!-- Carte -->
+        
+    <Style x:Key="Carte" TargetType="Border">
+    <Setter Property="Background" Value="{StaticResource FondCarte}"/>
+    <Setter Property="BorderBrush" Value="{StaticResource BordureCarte}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="CornerRadius" Value="20"/>
+    <Setter Property="Padding" Value="18"/>
+    <Setter Property="Effect">
+        <Setter.Value>
+            <DropShadowEffect Color="#000000" BlurRadius="18"
+                              ShadowDepth="4" Opacity="0.35"/>
+        </Setter.Value>
+    </Setter>
+</Style>
 
     </Application.Resources>
 </Application>

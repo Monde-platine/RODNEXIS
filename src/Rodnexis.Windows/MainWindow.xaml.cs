@@ -4,6 +4,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using Rodnexis.Shared.Models;
+using System.Windows.Media;
 
 namespace Rodnexis.Windows;
 
@@ -33,20 +34,56 @@ public partial class MainWindow : Window
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "RODNEXIS",
         "parametres.json");
+        // Appareils ajoutés par l'utilisateur, sauvegardés en local.
+// Plus tard, ils viendront du serveur (Phase 3).
+private readonly List<Appareil> _appareilsAjoutes = new();
+
+private static readonly string CheminAppareils = Path.Combine(
+    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+    "RODNEXIS",
+    "appareils.json");
 
     public MainWindow()
     {
         InitializeComponent();
         ChargerParametres();
         AppliquerParametres();
+        ChargerAppareilsAjoutes();
         ListeAppareils.ItemsSource = _appareils;
         ListeSessions.ItemsSource = _sessions;
         NavTableauDeBord_Click(this, new RoutedEventArgs());
     }
-
-    private void NavTableauDeBord_Click(object sender, RoutedEventArgs e)
+private void ActiverNavigation(Button boutonActif)
+{
+    Button[] boutons =
     {
-        TitrePage.Text = "Tableau de bord";
+        NavTableauDeBordButton,
+        NavAppareilsButton,
+        NavSessionsButton,
+        NavParametresButton
+    };
+
+    foreach (Button bouton in boutons)
+    {
+        bool estActif = bouton == boutonActif;
+
+        bouton.Background = estActif
+            ? (Brush)FindResource("DegradePrincipal")
+            : Brushes.Transparent;
+
+        bouton.Foreground = estActif
+            ? Brushes.White
+            : (Brush)FindResource("TexteSecondaire");
+    }
+}
+private void NavTableauDeBord_Click(object sender, RoutedEventArgs e)
+{
+   ActiverNavigation(NavTableauDeBordButton);
+NombreAppareilsTexte.Text = _appareils.Count.ToString();
+NombreEnLigneTexte.Text = _appareils.Count(a => a.EnLigne).ToString();
+NombreSessionsTexte.Text = _sessions.Count.ToString();
+ZoneTableauDeBord.Visibility = Visibility.Visible;
+TitrePage.Text = "Tableau de bord";
         TextePage.Text = $"{_appareils.Count} appareils enregistrés, {_appareils.Count(a => a.EnLigne)} en ligne.";
         BoutonAction.Content = "Ajouter un appareil";
         BoutonAction.Visibility = Visibility.Visible;
@@ -55,9 +92,11 @@ public partial class MainWindow : Window
         ZoneParametres.Visibility = Visibility.Collapsed;
     }
 
-    private void NavAppareils_Click(object sender, RoutedEventArgs e)
-    {
-        TitrePage.Text = "Mes appareils";
+   private void NavAppareils_Click(object sender, RoutedEventArgs e)
+{
+   ActiverNavigation(NavAppareilsButton);
+ZoneTableauDeBord.Visibility = Visibility.Collapsed;
+TitrePage.Text = "Mes appareils";
         TextePage.Text = "Tes appareils enregistrés et leur état.";
         BoutonAction.Content = "Ajouter un appareil";
         BoutonAction.Visibility = Visibility.Visible;
@@ -66,9 +105,11 @@ public partial class MainWindow : Window
         ZoneParametres.Visibility = Visibility.Collapsed;
     }
 
-    private void NavSessions_Click(object sender, RoutedEventArgs e)
-    {
-        TitrePage.Text = "Sessions";
+   private void NavSessions_Click(object sender, RoutedEventArgs e)
+{
+    ActiverNavigation(NavSessionsButton);
+    ZoneTableauDeBord.Visibility = Visibility.Collapsed;
+    TitrePage.Text = "Sessions";
         TextePage.Text = _sessions.Count == 0
             ? "Aucune session pour le moment. L'historique apparaîtra ici quand tu contrôleras un appareil. Chaque session est visible et peut être arrêtée immédiatement."
             : $"{_sessions.Count} session(s) enregistrée(s). Chaque session est visible et peut être arrêtée immédiatement.";
@@ -79,8 +120,10 @@ public partial class MainWindow : Window
     }
 
     private void NavParametres_Click(object sender, RoutedEventArgs e)
-    {
-        TitrePage.Text = "Paramètres";
+{
+    ActiverNavigation(NavParametresButton);
+    ZoneTableauDeBord.Visibility = Visibility.Collapsed;
+    TitrePage.Text = "Paramètres";
         TextePage.Text = "Préférences locales de cette application. L'autorisation explicite avant chaque contrôle reste toujours obligatoire.";
         BoutonAction.Visibility = Visibility.Collapsed;
         ListeAppareils.Visibility = Visibility.Collapsed;
@@ -153,6 +196,73 @@ public partial class MainWindow : Window
         AppliquerParametres();
         MessageParametres.Text = "Paramètres enregistrés.";
     }
+private void ChargerAppareilsAjoutes()
+{
+    try
+    {
+        if (!File.Exists(CheminAppareils))
+        {
+            return;
+        }
+
+        string json = File.ReadAllText(CheminAppareils);
+        List<Appareil> appareils =
+            JsonSerializer.Deserialize<List<Appareil>>(json) ?? new List<Appareil>();
+
+        foreach (Appareil appareil in appareils)
+        {
+            _appareilsAjoutes.Add(appareil);
+            _appareils.Add(appareil);
+        }
+    }
+    catch
+    {
+        // Fichier illisible : on repart sans appareils ajoutés.
+    }
+}
+
+private void SauvegarderAppareilsAjoutes()
+{
+    string dossier = Path.GetDirectoryName(CheminAppareils)!;
+    Directory.CreateDirectory(dossier);
+
+    string json = JsonSerializer.Serialize(
+        _appareilsAjoutes,
+        new JsonSerializerOptions { WriteIndented = true });
+    File.WriteAllText(CheminAppareils, json);
+}
+private void SupprimerAppareil_Click(object sender, RoutedEventArgs e)
+{
+    if (sender is not Button bouton || bouton.Tag is not Appareil appareil)
+    {
+        return;
+    }
+
+    if (!_appareilsAjoutes.Contains(appareil))
+    {
+        MessageBox.Show(
+            "Cet appareil ne peut pas être supprimé ici.",
+            "RODNEXIS Remote",
+            MessageBoxButton.OK,
+            MessageBoxImage.Information);
+        return;
+    }
+
+    MessageBoxResult resultat = MessageBox.Show(
+        $"Supprimer « {appareil.Nom} » de tes appareils ?",
+        "RODNEXIS Remote",
+        MessageBoxButton.YesNo,
+        MessageBoxImage.Question);
+
+    if (resultat != MessageBoxResult.Yes)
+    {
+        return;
+    }
+
+    _appareilsAjoutes.Remove(appareil);
+    _appareils.Remove(appareil);
+    SauvegarderAppareilsAjoutes();
+}
 
     private void BoutonAction_Click(object sender, RoutedEventArgs e)
     {
@@ -166,13 +276,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        _appareils.Add(new Appareil
-        {
-            Nom = fenetre.NomAppareil,
-            Systeme = "À configurer",
-            EnLigne = false,
-            DerniereConnexion = DateTime.Now
-        });
+        Appareil nouvelAppareil = new Appareil
+{
+    Nom = fenetre.NomAppareil,
+    Systeme = "À configurer",
+    EnLigne = false,
+    DerniereConnexion = DateTime.Now
+};
+
+_appareilsAjoutes.Add(nouvelAppareil);
+_appareils.Add(nouvelAppareil);
+SauvegarderAppareilsAjoutes();
 
         NavAppareils_Click(this, new RoutedEventArgs());
     }

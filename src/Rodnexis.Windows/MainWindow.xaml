@@ -1,129 +1,324 @@
 ﻿<Window x:Class="Rodnexis.Windows.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="RODNEXIS Remote" Height="600" Width="960"
-        Background="#0F172A">
+        Title="RODNEXIS Remote" Height="640" Width="1040"
+        MinHeight="560" MinWidth="900"
+        Background="{StaticResource FondFenetre}"
+        FontFamily="Segoe UI Variable">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="248"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
         <!-- Barre latérale -->
-        <StackPanel Grid.Column="0" Background="#111C33">
-            <TextBlock Text="RODNEXIS" Foreground="White"
-                       FontSize="24" FontWeight="Bold" Margin="20,24,20,4"/>
-            <TextBlock Text="Your Devices. Your Control."
-                       Foreground="#94A3B8" FontSize="11" Margin="20,0,20,32"/>
-            <Button Content="Tableau de bord" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left" Click="NavTableauDeBord_Click"/>
-            <Button Content="Mes appareils" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left" Click="NavAppareils_Click"/>
-            <Button Content="Sessions" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left" Click="NavSessions_Click"/>
-            <Button Content="Paramètres" Margin="12,4" Padding="12,10"
-                    HorizontalContentAlignment="Left" Click="NavParametres_Click"/>
+        <Border Grid.Column="0" Background="{StaticResource FondBarreLaterale}"
+                BorderBrush="{StaticResource BordureCarte}" BorderThickness="0,0,1,0">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="4,4,0,28">
+                    <TextBlock Text="RODNEXIS" FontSize="24" FontWeight="Bold"
+                               Foreground="{StaticResource TextePrincipal}"/>
+                    <TextBlock Text="Your Devices. Your Control." FontSize="12"
+                               Foreground="{StaticResource TexteSecondaire}" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="NavTableauDeBordButton"
+                            Style="{StaticResource BoutonNavigation}"
+                            Background="{StaticResource DegradePrincipal}"
+                            Foreground="White"
+                            Click="NavTableauDeBord_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE80F;" FontFamily="Segoe Fluent Icons" Margin="0,0,12,0"/>
+                            <TextBlock Text="Tableau de bord"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavAppareilsButton"
+                            Style="{StaticResource BoutonNavigation}"
+                            Click="NavAppareils_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7F4;" FontFamily="Segoe Fluent Icons" Margin="0,0,12,0"/>
+                            <TextBlock Text="Mes appareils"/>
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="NavSessionsButton"
+                            Style="{StaticResource BoutonNavigation}"
+                            Click="NavSessions_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE81C;" FontFamily="Segoe Fluent Icons" Margin="0,0,12,0"/>
+                            <TextBlock Text="Sessions"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+
+                <Button x:Name="NavParametresButton" Grid.Row="2"
+                        Style="{StaticResource BoutonNavigation}"
+                        Click="NavParametres_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE713;" FontFamily="Segoe Fluent Icons" Margin="0,0,12,0"/>
+                        <TextBlock Text="Paramètres"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- Contenu -->
+        <Grid Grid.Column="1" Margin="32,28">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="TitrePage" Text="Tableau de bord"
+                               FontSize="30" FontWeight="Bold"
+                               Foreground="{StaticResource TextePrincipal}"/>
+                    <TextBlock x:Name="TextePage" FontSize="14" Margin="0,6,24,0"
+                               TextWrapping="Wrap"
+                               Foreground="{StaticResource TexteSecondaire}"/>
+                </StackPanel>
+                <Button x:Name="BoutonAction" Grid.Column="1"
+                        Content="Ajouter un appareil"
+                        Style="{StaticResource BoutonPrincipal}"
+                        VerticalAlignment="Top"
+                        Click="BoutonAction_Click"/>
+            </Grid>
+
+            <Grid Grid.Row="1" Margin="0,28,0,0">
+                <!-- Tableau de bord -->
+<StackPanel x:Name="ZoneTableauDeBord">
+    <UniformGrid Columns="3">
+        <Border Style="{StaticResource Carte}" Margin="0,0,14,0">
+            <StackPanel>
+                <TextBlock Text="Appareils" FontSize="13"
+                           Foreground="{StaticResource TexteSecondaire}"/>
+                <TextBlock x:Name="NombreAppareilsTexte" Text="0"
+                           FontSize="34" FontWeight="Bold" Margin="0,6,0,0"
+                           Foreground="{StaticResource TextePrincipal}"/>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Carte}" Margin="0,0,14,0">
+            <StackPanel>
+                <TextBlock Text="En ligne" FontSize="13"
+                           Foreground="{StaticResource TexteSecondaire}"/>
+                <TextBlock x:Name="NombreEnLigneTexte" Text="0"
+                           FontSize="34" FontWeight="Bold" Margin="0,6,0,0"
+                           Foreground="{StaticResource EtatEnLigne}"/>
+            </StackPanel>
+        </Border>
+        <Border Style="{StaticResource Carte}">
+            <StackPanel>
+                <TextBlock Text="Sessions" FontSize="13"
+                           Foreground="{StaticResource TexteSecondaire}"/>
+                <TextBlock x:Name="NombreSessionsTexte" Text="0"
+                           FontSize="34" FontWeight="Bold" Margin="0,6,0,0"
+                           Foreground="{StaticResource TextePrincipal}"/>
+            </StackPanel>
+        </Border>
+    </UniformGrid>
+
+    <Border Style="{StaticResource Carte}" Margin="0,14,0,0">
+        <StackPanel>
+            <TextBlock Text="Sécurité" FontSize="16" FontWeight="SemiBold"
+                       Foreground="{StaticResource TextePrincipal}"/>
+            <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" FontSize="13"
+                       Foreground="{StaticResource TexteSecondaire}"
+                       Text="Aucun appareil ne peut être contrôlé sans l'autorisation explicite de la personne devant l'écran. Chaque session est visible et peut être arrêtée immédiatement."/>
         </StackPanel>
-
-       <!-- Zone principale -->
-<StackPanel Grid.Column="1" Margin="32">
-    <TextBlock x:Name="TitrePage" Text="Tableau de bord" Foreground="White"
-               FontSize="28" FontWeight="Bold"/>
-    <TextBlock x:Name="TextePage"
-               Text="Aucun appareil pour le moment. Ajoute ton premier appareil pour commencer."
-               Foreground="#94A3B8" FontSize="14" Margin="0,12,0,24"
-               TextWrapping="Wrap"/>
-   <Button x:Name="BoutonAction" Content="Ajouter un appareil" Width="200" Height="40"
-        HorizontalAlignment="Left" Click="BoutonAction_Click"/>
-    <ListBox x:Name="ListeAppareils" Margin="0,24,0,0"
-         Background="Transparent" BorderThickness="0"
-         Visibility="Collapsed"
-         HorizontalContentAlignment="Stretch">
-    <ListBox.ItemContainerStyle>
-        <Style TargetType="ListBoxItem">
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        </Style>
-    </ListBox.ItemContainerStyle>
-    <ListBox.ItemTemplate>
-        <DataTemplate>
-            <Border Background="#111C33" CornerRadius="8"
-                    Padding="16,12" Margin="0,0,0,10">
-                <StackPanel>
-                    <TextBlock Text="{Binding Nom}" Foreground="White"
-                               FontSize="16" FontWeight="Bold"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <TextBlock Text="{Binding Systeme}" Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text="{Binding Etat}" Foreground="#94A3B8" FontSize="13"/>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-    </ListBox.ItemTemplate>
-</ListBox>
-<ListBox x:Name="ListeSessions" Margin="0,24,0,0"
-         Background="Transparent" BorderThickness="0"
-         Visibility="Collapsed"
-         HorizontalContentAlignment="Stretch">
-    <ListBox.ItemContainerStyle>
-        <Style TargetType="ListBoxItem">
-            <Setter Property="Padding" Value="0"/>
-            <Setter Property="Margin" Value="0"/>
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-        </Style>
-    </ListBox.ItemContainerStyle>
-    <ListBox.ItemTemplate>
-        <DataTemplate>
-            <Border Background="#111C33" CornerRadius="8"
-                    Padding="16,12" Margin="0,0,0,10">
-                <StackPanel>
-                    <TextBlock Text="{Binding NomAppareil}" Foreground="White"
-                               FontSize="16" FontWeight="Bold"/>
-                    <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                        <TextBlock Text="{Binding Utilisateur}" Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text="{Binding DebutTexte}" Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text="{Binding DureeTexte}" Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text=" · " Foreground="#94A3B8" FontSize="13"/>
-                        <TextBlock Text="{Binding Etat}" Foreground="#94A3B8" FontSize="13"/>
-                    </StackPanel>
-                </StackPanel>
-            </Border>
-        </DataTemplate>
-    </ListBox.ItemTemplate>
-</ListBox>
-<StackPanel x:Name="ZoneParametres" Margin="0,24,0,0" Visibility="Collapsed">
-    <TextBlock Text="Nom de cet appareil" Foreground="White"
-               FontSize="15" FontWeight="Bold"/>
-    <TextBox x:Name="NomAppareilParametreTextBox" Width="320" Height="38"
-             HorizontalAlignment="Left" Margin="0,8,0,20"
-             Background="#1E293B" Foreground="White"
-             BorderBrush="#334155" Padding="10,8" FontSize="14"/>
-
-    <CheckBox x:Name="NotificationsCheckBox"
-              Content="Recevoir les notifications de demande de contrôle"
-              Foreground="White" FontSize="14" Margin="0,0,0,20"/>
-
-    <TextBlock Text="Qualité d'écran préférée" Foreground="White"
-               FontSize="15" FontWeight="Bold"/>
-    <ComboBox x:Name="QualiteEcranComboBox" Width="220" Height="36"
-              HorizontalAlignment="Left" Margin="0,8,0,24" FontSize="14">
-        <ComboBoxItem Content="Économie"/>
-        <ComboBoxItem Content="Équilibrée"/>
-        <ComboBoxItem Content="Maximale"/>
-    </ComboBox>
-
-    <Button Content="Enregistrer" Width="160" Height="40"
-            HorizontalAlignment="Left"
-            Click="EnregistrerParametres_Click"/>
-    <TextBlock x:Name="MessageParametres" Foreground="#94A3B8"
-               FontSize="13" Margin="0,12,0,0"/>
+    </Border>
 </StackPanel>
-</StackPanel>
+
+                <!-- Appareils -->
+                <ListBox x:Name="ListeAppareils" Visibility="Collapsed"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ListBox.ItemsPanel>
+                    <ListBox.ItemContainerStyle>
+    <Style TargetType="ListBoxItem">
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="Margin" Value="0,0,14,14"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <ContentPresenter/>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ListBox.ItemContainerStyle>
+                    
+                        <ListBox.ItemTemplate>
+    <DataTemplate>
+        <Border Style="{StaticResource Carte}" Width="252" Height="210">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="&#xE7F4;" FontFamily="Segoe Fluent Icons"
+                           FontSize="26" Foreground="{StaticResource AccentViolet}"/>
+
+                <StackPanel Grid.Row="1" Margin="0,14,0,0">
+                    <TextBlock Text="{Binding Nom}" FontSize="17" FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Foreground="{StaticResource TextePrincipal}"/>
+                    <TextBlock Text="{Binding Systeme}" FontSize="12"
+                               TextWrapping="Wrap"
+                               Foreground="{StaticResource TexteSecondaire}" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <Grid Grid.Row="3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" CornerRadius="99"
+                            HorizontalAlignment="Left" VerticalAlignment="Center"
+                            Padding="9,4">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Setter Property="Background" Value="{StaticResource DegradeEnLigne}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding EnLigne}" Value="False">
+                                        <Setter Property="Background" Value="#343442"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <TextBlock Text="{Binding Etat}" FontSize="11" FontWeight="SemiBold">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding EnLigne}" Value="False">
+                                            <Setter Property="Foreground" Value="{StaticResource TexteSecondaire}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Border>
+
+                    <Button Grid.Column="1" Content="Supprimer"
+                            Tag="{Binding}"
+                            Click="SupprimerAppareil_Click"
+                            Padding="12,6"
+                            FontSize="12"
+                            Background="Transparent"
+                            BorderBrush="#7F1D2D"
+                            Foreground="#FDA4AF"/>
+                </Grid>
+            </Grid>
+        </Border>
+    </DataTemplate>
+</ListBox.ItemTemplate>
+                   
+                </ListBox>
+
+                <!-- Sessions -->
+                <ListBox x:Name="ListeSessions" Visibility="Collapsed"
+                         Background="Transparent" BorderThickness="0">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0,0,0,12"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Carte}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="{Binding NomAppareil}" FontSize="16" FontWeight="SemiBold"
+                                                   Foreground="{StaticResource TextePrincipal}"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="{Binding Utilisateur}" FontSize="12"
+                                                       Foreground="{StaticResource TexteSecondaire}"/>
+                                            <TextBlock Text=" · " FontSize="12"
+                                                       Foreground="{StaticResource TexteSecondaire}"/>
+                                            <TextBlock Text="{Binding DebutTexte}" FontSize="12"
+                                                       Foreground="{StaticResource TexteSecondaire}"/>
+                                            <TextBlock Text=" · " FontSize="12"
+                                                       Foreground="{StaticResource TexteSecondaire}"/>
+                                            <TextBlock Text="{Binding DureeTexte}" FontSize="12"
+                                                       Foreground="{StaticResource TexteSecondaire}"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border Grid.Column="1" Background="#2A2350" CornerRadius="99"
+                                            Padding="10,5" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Etat}" FontSize="11" FontWeight="SemiBold"
+                                                   Foreground="#C4B5FD"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <!-- Paramètres -->
+                <Border x:Name="ZoneParametres" Style="{StaticResource Carte}"
+                        Visibility="Collapsed" VerticalAlignment="Top" MaxWidth="560"
+                        HorizontalAlignment="Left">
+                    <StackPanel>
+                        <TextBlock Text="Nom de cet appareil" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextePrincipal}"/>
+                        <TextBox x:Name="NomAppareilParametreTextBox" Height="42" Margin="0,8,0,20"
+                                 Background="{StaticResource FondFenetre}"
+                                 Foreground="{StaticResource TextePrincipal}"
+                                 BorderBrush="{StaticResource BordureCarte}"
+                                 Padding="12,9" FontSize="14"/>
+
+                        <CheckBox x:Name="NotificationsCheckBox"
+                                  Content="Recevoir les notifications de demande de contrôle"
+                                  Foreground="{StaticResource TextePrincipal}"
+                                  FontSize="14" Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Qualité d'écran préférée" FontSize="15" FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextePrincipal}"/>
+                        <ComboBox x:Name="QualiteEcranComboBox" Width="220" Height="38"
+                                  HorizontalAlignment="Left" Margin="0,8,0,24" FontSize="14">
+                            <ComboBoxItem Content="Économie"/>
+                            <ComboBoxItem Content="Équilibrée"/>
+                            <ComboBoxItem Content="Maximale"/>
+                        </ComboBox>
+
+                        <Button Content="Enregistrer" Width="160" Height="44"
+                                HorizontalAlignment="Left"
+                                Style="{StaticResource BoutonPrincipal}"
+                                Click="EnregistrerParametres_Click"/>
+                        <TextBlock x:Name="MessageParametres"
+                                   Foreground="{StaticResource TexteSecondaire}"
+                                   FontSize="13" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>
