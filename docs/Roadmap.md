@@ -12,7 +12,7 @@
 
 ## Phase 2 : Application Windows
 - [x] Solution .NET et projet Rodnexis.Windows
-- [ ] Interface, tableau de bord, appareils, paramètres
+- [x] Interface, tableau de bord, appareils, paramètres
 
 ## Phase 3 : Backend
 - [ ] Serveur ASP.NET Core
