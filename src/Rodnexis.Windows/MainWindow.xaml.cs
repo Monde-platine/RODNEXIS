@@ -264,6 +264,20 @@ private async Task ChargerAppareilsServeurAsync()
         // Serveur éteint ou injoignable : on garde la liste locale.
     }
 }
+private async Task EnvoyerAppareilServeurAsync(Appareil appareil)
+{
+    try
+    {
+        using HttpClient client = new();
+        await client.PostAsJsonAsync(
+            "http://localhost:5080/appareils",
+            appareil);
+    }
+    catch
+    {
+        // Serveur éteint : l'appareil reste sauvegardé en local.
+    }
+}
 
 private void SauvegarderAppareilsAjoutes()
 {
@@ -308,7 +322,7 @@ private void SupprimerAppareil_Click(object sender, RoutedEventArgs e)
     SauvegarderAppareilsAjoutes();
 }
 
-    private void BoutonAction_Click(object sender, RoutedEventArgs e)
+    private async void BoutonAction_Click(object sender, RoutedEventArgs e)
     {
         var fenetre = new AjouterAppareilWindow
         {
@@ -331,6 +345,7 @@ private void SupprimerAppareil_Click(object sender, RoutedEventArgs e)
 _appareilsAjoutes.Add(nouvelAppareil);
 _appareils.Add(nouvelAppareil);
 SauvegarderAppareilsAjoutes();
+await EnvoyerAppareilServeurAsync(nouvelAppareil);
 
         NavAppareils_Click(this, new RoutedEventArgs());
     }

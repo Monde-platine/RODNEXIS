@@ -32,4 +32,25 @@ List<Appareil> appareils = new()
 
 app.MapGet("/appareils", () => appareils);
 
+app.MapPost("/appareils", (Appareil nouvelAppareil) =>
+{
+    if (string.IsNullOrWhiteSpace(nouvelAppareil.Nom))
+    {
+        return Results.BadRequest("Le nom de l'appareil est obligatoire.");
+    }
+
+    nouvelAppareil.Nom = nouvelAppareil.Nom.Trim();
+
+    if (appareils.Any(a => a.Nom == nouvelAppareil.Nom))
+    {
+        return Results.Conflict("Un appareil avec ce nom existe déjà.");
+    }
+
+    nouvelAppareil.EnLigne = false;
+    nouvelAppareil.DerniereConnexion = DateTime.UtcNow;
+    appareils.Add(nouvelAppareil);
+
+    return Results.Created($"/appareils/{nouvelAppareil.Nom}", nouvelAppareil);
+});
+
 app.Run();
