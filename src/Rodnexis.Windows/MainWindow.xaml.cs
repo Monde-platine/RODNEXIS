@@ -1,5 +1,7 @@
 ﻿using System.Collections.ObjectModel;
 using System.IO;
+using System.Net.Http;
+using System.Net.Http.Json;
 using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
@@ -52,7 +54,8 @@ private static readonly string CheminAppareils = Path.Combine(
         ListeAppareils.ItemsSource = _appareils;
         ListeSessions.ItemsSource = _sessions;
         NavTableauDeBord_Click(this, new RoutedEventArgs());
-    }
+_       = ChargerAppareilsServeurAsync();
+         }
 private void ActiverNavigation(Button boutonActif)
 {
     Button[] boutons =
@@ -218,6 +221,47 @@ private void ChargerAppareilsAjoutes()
     catch
     {
         // Fichier illisible : on repart sans appareils ajoutés.
+    }
+}
+private async Task ChargerAppareilsServeurAsync()
+{
+    try
+    {
+        using HttpClient client = new();
+        List<Appareil>? appareilsServeur =
+            await client.GetFromJsonAsync<List<Appareil>>(
+                "http://localhost:5080/appareils");
+
+        if (appareilsServeur is null)
+        {
+            return;
+        }
+
+        // Le serveur a répondu : ses appareils remplacent les exemples locaux.
+        foreach (Appareil exemple in _appareils
+                     .Where(a => a.Nom.Contains("(exemple)"))
+                     .ToList())
+        {
+            _appareils.Remove(exemple);
+        }
+
+        foreach (Appareil appareil in appareilsServeur)
+        {
+            if (!_appareils.Any(a => a.Nom == appareil.Nom))
+            {
+                _appareils.Add(appareil);
+            }
+        }
+
+        // Rafraîchir les compteurs si on est encore sur le tableau de bord.
+        if (ZoneTableauDeBord.Visibility == Visibility.Visible)
+        {
+            NavTableauDeBord_Click(this, new RoutedEventArgs());
+        }
+    }
+    catch
+    {
+        // Serveur éteint ou injoignable : on garde la liste locale.
     }
 }
 
